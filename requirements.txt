@@ -1,0 +1,8 @@
+# Core local simulation uses Python standard library only (zero required packages).
+# Optional: install the official Cyberwave Python SDK to connect to your
+# Cyberwave workspace, digital twin, workflows, and alerts:
+#
+#   pip install cyberwave
+#
+# Uncomment the line below if you want `pip install -r requirements.txt` to install it:
+# cyberwave>=0.1.0

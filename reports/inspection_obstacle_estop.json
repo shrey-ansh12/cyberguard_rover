@@ -1,0 +1,179 @@
+{
+  "scenario": "obstacle_estop",
+  "started_at": "2026-12-28T22:28:26+00:00",
+  "finished_at": "2026-12-28T22:28:26+00:00",
+  "data_source": "simulated",
+  "cyberwave_mode": "sim",
+  "cyberwave_connected": false,
+  "cyberwave_status": "Offline simulation mode active (no live Cyberwave API calls).",
+  "overall_status": "HALTED_ESTOP",
+  "zones_total": 4,
+  "zones_reached": [
+    "ZONE-A"
+  ],
+  "steps_taken": 13,
+  "estop_triggered": true,
+  "estop_reason": "Emergency stop triggered: Dropped Pallet at 0.71m (limit 0.85m).",
+  "alerts": [
+    {
+      "severity": "warning",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Slowing down: Dropped Pallet detected ahead at 1.16m.",
+      "x": 5.85,
+      "y": 2.1,
+      "timestamp": "2026-12-28T22:28:26+00:00"
+    },
+    {
+      "severity": "critical",
+      "code": "OBSTACLE_ESTOP",
+      "message": "Emergency stop triggered: Dropped Pallet at 0.71m (limit 0.85m).",
+      "x": 6.29,
+      "y": 2.14,
+      "timestamp": "2026-12-28T22:28:26+00:00"
+    }
+  ],
+  "path": [
+    {
+      "x": 1.5,
+      "y": 2.0,
+      "state": "START",
+      "step": 0
+    },
+    {
+      "x": 1.95,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 1
+    },
+    {
+      "x": 2.4,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 2
+    },
+    {
+      "x": 2.85,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 3
+    },
+    {
+      "x": 3.3,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 4
+    },
+    {
+      "x": 3.75,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 5
+    },
+    {
+      "x": 4.2,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 6
+    },
+    {
+      "x": 4.5,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 7
+    },
+    {
+      "x": 4.95,
+      "y": 2.03,
+      "state": "CLEAR",
+      "step": 8
+    },
+    {
+      "x": 5.4,
+      "y": 2.07,
+      "state": "CLEAR",
+      "step": 9
+    },
+    {
+      "x": 5.85,
+      "y": 2.1,
+      "state": "CLEAR",
+      "step": 10
+    },
+    {
+      "x": 6.07,
+      "y": 2.12,
+      "state": "CAUTION",
+      "step": 11
+    },
+    {
+      "x": 6.29,
+      "y": 2.14,
+      "state": "CAUTION",
+      "step": 12
+    },
+    {
+      "x": 6.29,
+      "y": 2.14,
+      "state": "EMERGENCY_STOP",
+      "step": 13
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "Dropped Pallet",
+      "x": 7.8,
+      "y": 2.25,
+      "radius": 0.65,
+      "kind": "pallet"
+    },
+    {
+      "name": "Rack Support P1",
+      "x": 8.0,
+      "y": 5.8,
+      "radius": 0.7,
+      "kind": "rack"
+    }
+  ],
+  "hazards": [
+    {
+      "name": "Warm Compressor Corner",
+      "x": 12.5,
+      "y": 8.5,
+      "radius": 1.5,
+      "temperature_c": 31.0,
+      "note": "Slightly elevated but safe"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Loading Dock A",
+      "zone_id": "ZONE-A",
+      "x": 4.5,
+      "y": 2.0,
+      "description": "Check dock door clearance and pallet staging."
+    },
+    {
+      "name": "Rack Aisle B",
+      "zone_id": "ZONE-B",
+      "x": 11.0,
+      "y": 2.5,
+      "description": "Inspect aisle floor clearance and shelf alignment."
+    },
+    {
+      "name": "Cold & Hazmat Bay C",
+      "zone_id": "ZONE-C",
+      "x": 12.5,
+      "y": 8.5,
+      "description": "Monitor ambient temperature and spill risk."
+    },
+    {
+      "name": "Charging Bay D",
+      "zone_id": "ZONE-D",
+      "x": 2.5,
+      "y": 9.0,
+      "description": "Return checkpoint and battery status verification."
+    }
+  ],
+  "final_battery_pct": 91.5,
+  "bridge_events_count": 3
+}

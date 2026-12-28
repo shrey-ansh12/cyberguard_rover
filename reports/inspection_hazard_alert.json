@@ -1,0 +1,491 @@
+{
+  "scenario": "hazard_alert",
+  "started_at": "2026-12-28T22:28:26+00:00",
+  "finished_at": "2026-12-28T22:28:26+00:00",
+  "data_source": "simulated",
+  "cyberwave_mode": "sim",
+  "cyberwave_connected": false,
+  "cyberwave_status": "Offline simulation mode active (no live Cyberwave API calls).",
+  "overall_status": "COMPLETED_WITH_ALERTS",
+  "zones_total": 4,
+  "zones_reached": [
+    "ZONE-A",
+    "ZONE-B",
+    "ZONE-C",
+    "ZONE-D"
+  ],
+  "steps_taken": 67,
+  "estop_triggered": false,
+  "estop_reason": null,
+  "alerts": [
+    {
+      "severity": "critical",
+      "code": "THERMAL_HAZARD",
+      "message": "High temperature hazard: 44.5C (limit 38.0C) (Overheated Battery Rack: Exceeds safe warehouse threshold).",
+      "x": 12.09,
+      "y": 6.87,
+      "timestamp": "2026-12-28T22:28:26+00:00"
+    }
+  ],
+  "path": [
+    {
+      "x": 1.5,
+      "y": 2.0,
+      "state": "START",
+      "step": 0
+    },
+    {
+      "x": 1.95,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 1
+    },
+    {
+      "x": 2.4,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 2
+    },
+    {
+      "x": 2.85,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 3
+    },
+    {
+      "x": 3.3,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 4
+    },
+    {
+      "x": 3.75,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 5
+    },
+    {
+      "x": 4.2,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 6
+    },
+    {
+      "x": 4.5,
+      "y": 2.0,
+      "state": "CLEAR",
+      "step": 7
+    },
+    {
+      "x": 4.95,
+      "y": 2.03,
+      "state": "CLEAR",
+      "step": 8
+    },
+    {
+      "x": 5.4,
+      "y": 2.07,
+      "state": "CLEAR",
+      "step": 9
+    },
+    {
+      "x": 5.85,
+      "y": 2.1,
+      "state": "CLEAR",
+      "step": 10
+    },
+    {
+      "x": 6.29,
+      "y": 2.14,
+      "state": "CLEAR",
+      "step": 11
+    },
+    {
+      "x": 6.74,
+      "y": 2.17,
+      "state": "CLEAR",
+      "step": 12
+    },
+    {
+      "x": 7.19,
+      "y": 2.21,
+      "state": "CLEAR",
+      "step": 13
+    },
+    {
+      "x": 7.64,
+      "y": 2.24,
+      "state": "CLEAR",
+      "step": 14
+    },
+    {
+      "x": 8.09,
+      "y": 2.28,
+      "state": "CLEAR",
+      "step": 15
+    },
+    {
+      "x": 8.54,
+      "y": 2.31,
+      "state": "CLEAR",
+      "step": 16
+    },
+    {
+      "x": 8.99,
+      "y": 2.35,
+      "state": "CLEAR",
+      "step": 17
+    },
+    {
+      "x": 9.44,
+      "y": 2.38,
+      "state": "CLEAR",
+      "step": 18
+    },
+    {
+      "x": 9.88,
+      "y": 2.41,
+      "state": "CLEAR",
+      "step": 19
+    },
+    {
+      "x": 10.33,
+      "y": 2.45,
+      "state": "CLEAR",
+      "step": 20
+    },
+    {
+      "x": 10.78,
+      "y": 2.48,
+      "state": "CLEAR",
+      "step": 21
+    },
+    {
+      "x": 11.0,
+      "y": 2.5,
+      "state": "CLEAR",
+      "step": 22
+    },
+    {
+      "x": 11.11,
+      "y": 2.94,
+      "state": "CLEAR",
+      "step": 23
+    },
+    {
+      "x": 11.22,
+      "y": 3.37,
+      "state": "CLEAR",
+      "step": 24
+    },
+    {
+      "x": 11.33,
+      "y": 3.81,
+      "state": "CLEAR",
+      "step": 25
+    },
+    {
+      "x": 11.44,
+      "y": 4.25,
+      "state": "CLEAR",
+      "step": 26
+    },
+    {
+      "x": 11.55,
+      "y": 4.68,
+      "state": "CLEAR",
+      "step": 27
+    },
+    {
+      "x": 11.65,
+      "y": 5.12,
+      "state": "CLEAR",
+      "step": 28
+    },
+    {
+      "x": 11.76,
+      "y": 5.56,
+      "state": "CLEAR",
+      "step": 29
+    },
+    {
+      "x": 11.87,
+      "y": 5.99,
+      "state": "CLEAR",
+      "step": 30
+    },
+    {
+      "x": 11.98,
+      "y": 6.43,
+      "state": "CLEAR",
+      "step": 31
+    },
+    {
+      "x": 12.09,
+      "y": 6.87,
+      "state": "CLEAR",
+      "step": 32
+    },
+    {
+      "x": 12.15,
+      "y": 7.08,
+      "state": "CAUTION",
+      "step": 33
+    },
+    {
+      "x": 12.2,
+      "y": 7.3,
+      "state": "CAUTION",
+      "step": 34
+    },
+    {
+      "x": 12.26,
+      "y": 7.52,
+      "state": "CAUTION",
+      "step": 35
+    },
+    {
+      "x": 12.31,
+      "y": 7.74,
+      "state": "CAUTION",
+      "step": 36
+    },
+    {
+      "x": 12.36,
+      "y": 7.96,
+      "state": "CAUTION",
+      "step": 37
+    },
+    {
+      "x": 12.42,
+      "y": 8.18,
+      "state": "CAUTION",
+      "step": 38
+    },
+    {
+      "x": 12.47,
+      "y": 8.39,
+      "state": "CAUTION",
+      "step": 39
+    },
+    {
+      "x": 12.5,
+      "y": 8.5,
+      "state": "CAUTION",
+      "step": 40
+    },
+    {
+      "x": 12.28,
+      "y": 8.51,
+      "state": "CAUTION",
+      "step": 41
+    },
+    {
+      "x": 12.05,
+      "y": 8.52,
+      "state": "CAUTION",
+      "step": 42
+    },
+    {
+      "x": 11.83,
+      "y": 8.53,
+      "state": "CAUTION",
+      "step": 43
+    },
+    {
+      "x": 11.6,
+      "y": 8.54,
+      "state": "CAUTION",
+      "step": 44
+    },
+    {
+      "x": 11.38,
+      "y": 8.56,
+      "state": "CAUTION",
+      "step": 45
+    },
+    {
+      "x": 11.15,
+      "y": 8.57,
+      "state": "CAUTION",
+      "step": 46
+    },
+    {
+      "x": 10.93,
+      "y": 8.58,
+      "state": "CAUTION",
+      "step": 47
+    },
+    {
+      "x": 10.7,
+      "y": 8.59,
+      "state": "CAUTION",
+      "step": 48
+    },
+    {
+      "x": 10.48,
+      "y": 8.6,
+      "state": "CAUTION",
+      "step": 49
+    },
+    {
+      "x": 10.03,
+      "y": 8.62,
+      "state": "CLEAR",
+      "step": 50
+    },
+    {
+      "x": 9.58,
+      "y": 8.65,
+      "state": "CLEAR",
+      "step": 51
+    },
+    {
+      "x": 9.13,
+      "y": 8.67,
+      "state": "CLEAR",
+      "step": 52
+    },
+    {
+      "x": 8.68,
+      "y": 8.69,
+      "state": "CLEAR",
+      "step": 53
+    },
+    {
+      "x": 8.23,
+      "y": 8.71,
+      "state": "CLEAR",
+      "step": 54
+    },
+    {
+      "x": 7.78,
+      "y": 8.74,
+      "state": "CLEAR",
+      "step": 55
+    },
+    {
+      "x": 7.33,
+      "y": 8.76,
+      "state": "CLEAR",
+      "step": 56
+    },
+    {
+      "x": 6.88,
+      "y": 8.78,
+      "state": "CLEAR",
+      "step": 57
+    },
+    {
+      "x": 6.43,
+      "y": 8.8,
+      "state": "CLEAR",
+      "step": 58
+    },
+    {
+      "x": 5.98,
+      "y": 8.83,
+      "state": "CLEAR",
+      "step": 59
+    },
+    {
+      "x": 5.53,
+      "y": 8.85,
+      "state": "CLEAR",
+      "step": 60
+    },
+    {
+      "x": 5.08,
+      "y": 8.87,
+      "state": "CLEAR",
+      "step": 61
+    },
+    {
+      "x": 4.63,
+      "y": 8.89,
+      "state": "CLEAR",
+      "step": 62
+    },
+    {
+      "x": 4.19,
+      "y": 8.92,
+      "state": "CLEAR",
+      "step": 63
+    },
+    {
+      "x": 3.74,
+      "y": 8.94,
+      "state": "CLEAR",
+      "step": 64
+    },
+    {
+      "x": 3.29,
+      "y": 8.96,
+      "state": "CLEAR",
+      "step": 65
+    },
+    {
+      "x": 2.84,
+      "y": 8.98,
+      "state": "CLEAR",
+      "step": 66
+    },
+    {
+      "x": 2.5,
+      "y": 9.0,
+      "state": "CLEAR",
+      "step": 67
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "Rack Support P1",
+      "x": 8.0,
+      "y": 5.8,
+      "radius": 0.7,
+      "kind": "rack"
+    }
+  ],
+  "hazards": [
+    {
+      "name": "Overheated Battery Rack",
+      "x": 12.5,
+      "y": 8.5,
+      "radius": 2.0,
+      "temperature_c": 44.5,
+      "note": "Exceeds safe warehouse threshold"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Loading Dock A",
+      "zone_id": "ZONE-A",
+      "x": 4.5,
+      "y": 2.0,
+      "description": "Check dock door clearance and pallet staging."
+    },
+    {
+      "name": "Rack Aisle B",
+      "zone_id": "ZONE-B",
+      "x": 11.0,
+      "y": 2.5,
+      "description": "Inspect aisle floor clearance and shelf alignment."
+    },
+    {
+      "name": "Cold & Hazmat Bay C",
+      "zone_id": "ZONE-C",
+      "x": 12.5,
+      "y": 8.5,
+      "description": "Monitor ambient temperature and spill risk."
+    },
+    {
+      "name": "Charging Bay D",
+      "zone_id": "ZONE-D",
+      "x": 2.5,
+      "y": 9.0,
+      "description": "Return checkpoint and battery status verification."
+    }
+  ],
+  "final_battery_pct": 72.6,
+  "bridge_events_count": 2
+}
