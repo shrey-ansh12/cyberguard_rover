@@ -1,7 +1,7 @@
 {
   "scenario": "normal",
-  "started_at": "2026-12-28T22:28:26+00:00",
-  "finished_at": "2026-12-28T22:28:26+00:00",
+  "started_at": "2026-12-29T18:12:56+00:00",
+  "finished_at": "2026-12-29T18:12:56+00:00",
   "data_source": "simulated",
   "cyberwave_mode": "sim",
   "cyberwave_connected": false,
@@ -430,5 +430,12 @@
     }
   ],
   "final_battery_pct": 75.4,
-  "bridge_events_count": 1
+  "bridge_events_count": 1,
+  "positions_synced": 0,
+  "rotations_synced": 0,
+  "locomotion_commands_sent": 0,
+  "sync_strategy": "locomotion",
+  "alerts_sent_live": 0,
+  "workflow_triggered_live": false,
+  "returned_to_start": false
 }

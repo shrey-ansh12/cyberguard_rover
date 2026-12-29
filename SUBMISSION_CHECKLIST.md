@@ -19,7 +19,8 @@ Use this checklist right before submitting to the **Cyberwave Builders Program**
 
 ## 3. README & Project Description
 - [ ] `README.md` renders cleanly on GitHub (including the Mermaid architecture diagram).
-- [ ] `PROJECT_SUMMARY.md` matches the final demo results and test count (`4/4` tests passing).
+- [ ] `PROJECT_SUMMARY.md` matches the final demo results and test count (`12/12` tests passing).
+- [ ] Run `python main.py --verify-movement` with Cyberwave Playground open before claiming visible 3D movement in your video/description.
 - [ ] No fake APIs, fabricated live sensor claims, or leaked credentials anywhere in the repo.
 
 ## 4. Discord `#show-your-build` Post

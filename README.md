@@ -38,7 +38,13 @@ Industrial warehouses face recurring safety risks—blocked aisles, dropped pall
   - Latched `EMERGENCY_STOP` when obstacle distance ≤ `0.85m` (requires explicit `reset_estop()`)
   - Deduplicated `THERMAL_HAZARD` alert when temperature ≥ `38.0°C`
   - `LOW_BATTERY` warning at ≤ `20.0%`
-- **Honest Cyberwave SDK Bridge (`cyberwave_bridge.py`):** Uses only officially documented `cyberwave` Python SDK calls (`Cyberwave()`, `cw.affect(...)`, `cw.twin(...)`, `twin.edit_position(...)`, `twin.alerts.create(...)`, `cw.workflows.trigger(...)`) with automatic safe fallback to offline dry-run mode when credentials or the SDK are absent.
+- **Honest Cyberwave SDK Bridge (`cyberwave_bridge.py`):** Uses only officially documented `cyberwave==0.7.8` Python SDK calls:
+  - Read-only `--check-connection` preflight (never calls `affect()`, never auto-starts billable cloud MuJoCo)
+  - Bounded MQTT locomotion (`twin.locomotion.move_forward`, `move_backward`, `turn_left`, `turn_right`, `stop` with `source_type="sim_tele"`) defaulting to non-billable `playground` mode
+  - Separate REST scene-editor pose sync (`--sync-strategy rest_edit` using `edit_position` / `edit_rotation`)
+  - Honest `--verify-movement` check distinguishing API publish, stored DB pose, and live MQTT telemetry
+  - Optional workflow trigger (`cw.workflows.trigger`) and twin alerts tagged `source_type="simulation"`
+  - Automatic safe fallback to offline dry-run mode when credentials or the SDK are absent.
 - **Automated Reports & Interactive Maps:** Exports `.json`, `.md`, and zero-dependency `.html` SVG route maps for every run.
 - **Zero Required Dependencies:** Core local simulation and unit tests run on the Python standard library only.
 
@@ -61,7 +67,8 @@ flowchart LR
 | :--- | :--- | :--- |
 | 3D Warehouse & Virtual Rover | Supported (Digital Twins + Simulation) | Existing workspace preserved |
 | Manual Trigger → Twin Control workflow | Supported (Visual Workflow Editor) | Existing workflow preserved; SDK trigger wired |
-| Twin position updates & alerts | Supported via Python SDK (`cyberwave`) | Wired in `cyberwave_bridge.py`; **unverified live** |
+| Twin MQTT locomotion (`twin.locomotion.*`) | Supported in `playground` / `mujoco` (`sim_tele`) | Implemented & unit-tested; **requires active Playground/sim for visible movement** |
+| Twin REST `edit_position` / `edit_rotation` | Scene-editor layout edits only | Available as `--sync-strategy rest_edit` (does not animate runtime simulator) |
 | Live camera / LiDAR streams | Supported on paired robots / simulators | **Simulated locally** in `sensors.py` |
 | Obstacle caution & latched E-Stop | Platform provides controller contracts & safety nodes | **Functional & verified locally** |
 
@@ -104,11 +111,13 @@ start reports\inspection_hazard_alert_map.html
    $env:CYBERWAVE_WORKFLOW_ID="your_workflow_id"
    $env:CYBERWAVE_MODE="simulation"
    ```
-4. Run with Cyberwave sync enabled:
+4. Run read-only preflight, then bounded movement verification (with Cyberwave Playground open in your browser):
    ```powershell
-   python main.py --mode cyberwave --scenario obstacle_estop
+   python main.py --check-connection
+   python main.py --verify-movement
+   python main.py --mode cyberwave --sync-strategy locomotion --scenario obstacle_estop
    ```
-   If the SDK is missing, credentials are unset, or the connection fails, the bridge safely falls back to offline simulation and prints the exact reason.
+   By default, CyberGuard uses free non-billable `playground` mode and never auto-starts a billable cloud MuJoCo simulation unless you explicitly pass `--allow-cloud-sim`. If the SDK is missing, credentials are unset, or the connection fails, the bridge safely falls back to offline simulation and prints the exact reason.
 
 ## Demo Video
 

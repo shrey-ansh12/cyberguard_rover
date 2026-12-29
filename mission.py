@@ -52,6 +52,13 @@ class MissionResult:
     zones: List[dict]
     final_battery_pct: float
     bridge_events_count: int
+    positions_synced: int = 0
+    rotations_synced: int = 0
+    locomotion_commands_sent: int = 0
+    sync_strategy: str = "locomotion"
+    alerts_sent_live: int = 0
+    workflow_triggered_live: bool = False
+    returned_to_start: bool = False
 
 
 def _step_toward(
@@ -68,10 +75,21 @@ def _step_toward(
     return x + dx * ratio, y + dy * ratio, heading, False
 
 
-def _print_telemetry(step: int, zone_name: str, reading: SensorReading, state: str) -> None:
-    obs_info = f"{reading.nearest_obstacle} ({reading.front_distance_m:.2f}m)" if reading.nearest_obstacle else f"clear ({reading.front_distance_m:.2f}m)"
+def _print_telemetry(
+    step: int,
+    zone_name: str,
+    reading: SensorReading,
+    state: str,
+    live_3d: bool,
+) -> None:
+    obs_info = (
+        f"{reading.nearest_obstacle} ({reading.front_distance_m:.2f}m)"
+        if reading.nearest_obstacle
+        else f"clear ({reading.front_distance_m:.2f}m)"
+    )
+    sync_tag = "LIVE 3D" if live_3d else "OFFLINE"
     print(
-        f"[Step {step:02d}] -> {zone_name:<20} | "
+        f"[{sync_tag}][Step {step:02d}] -> {zone_name:<20} | "
         f"pos=({reading.x:5.2f}, {reading.y:5.2f}) | "
         f"front={obs_info:<26} | "
         f"temp={reading.temperature_c:4.1f}C | "
@@ -88,6 +106,7 @@ def run_mission(
     step_delay: float = 0.0,
     output_dir: Path | None = None,
     verbose: bool = True,
+    return_to_start: bool = False,
 ) -> MissionResult:
     """Run a full CyberGuard Rover inspection mission."""
     started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -157,10 +176,12 @@ def run_mission(
                         print(f"   !! [{alert.severity.upper()}] {alert.code}: {alert.message}")
 
             if verbose and (step == 1 or step % 3 == 0 or safety.state != "CLEAR"):
-                _print_telemetry(step, zone.name, reading, safety.state)
+                _print_telemetry(step, zone.name, reading, safety.state, bridge.connected)
 
             if safety.should_stop:
                 estop_triggered = True
+                if bridge.connected and bridge.sync_strategy == "locomotion":
+                    bridge.locomote_stop()
                 path.append({"x": round(x, 2), "y": round(y, 2), "state": "EMERGENCY_STOP", "step": step})
                 if verbose:
                     print("   [HALT] Rover wheels stopped. Operator reset required before resuming.")
@@ -170,7 +191,11 @@ def run_mission(
             effective_step = ROVER_STEP_M * 0.5 if safety.state == "CAUTION" else ROVER_STEP_M
             x, y, heading, arrived = _step_toward(x, y, zone.x, zone.y, effective_step)
             path.append({"x": round(x, 2), "y": round(y, 2), "state": safety.state, "step": step})
-            bridge.sync_position(x, y, z=0.0)
+            if bridge.connected and bridge.sync_strategy == "locomotion":
+                speed = 0.20 if safety.state == "CAUTION" else 0.35
+                bridge.locomote_step(math.degrees(heading), effective_step, speed_mps=speed)
+            else:
+                bridge.sync_pose(x, y, math.degrees(heading))
 
             if step_delay > 0:
                 time.sleep(step_delay)
@@ -188,6 +213,13 @@ def run_mission(
         overall_status = "COMPLETED_WITH_ALERTS"
     else:
         overall_status = "COMPLETED"
+
+    returned_to_start = False
+    if return_to_start and bridge.connected:
+        returned_to_start = bridge.restore_initial_pose()
+        if verbose:
+            msg = "restored to starting pose." if returned_to_start else "could not restore starting pose."
+            print(f"   [RETURN] Rover {msg}")
 
     final_reading = sensor_suite.read(x, y, heading, drain_battery=False)
 
@@ -212,6 +244,13 @@ def run_mission(
         zones=[asdict(z) for z in zones],
         final_battery_pct=final_reading.battery_pct,
         bridge_events_count=len(bridge.events),
+        positions_synced=bridge.positions_synced,
+        rotations_synced=bridge.rotations_synced,
+        locomotion_commands_sent=bridge.locomotion_commands_sent,
+        sync_strategy=bridge.sync_strategy,
+        alerts_sent_live=bridge.alerts_sent_live,
+        workflow_triggered_live=bridge.workflow_triggered_live,
+        returned_to_start=returned_to_start,
     )
 
     if output_dir is not None:
@@ -220,10 +259,18 @@ def run_mission(
     if verbose:
         print("\n" + "=" * 78)
         print(f"MISSION SUMMARY  : {result.overall_status}")
+        print(f"Sensor Source    : SIMULATED (no live physical sensor streams)")
         print(f"Zones Inspected  : {len(result.zones_reached)}/{result.zones_total} ({', '.join(result.zones_reached) or 'none'})")
         print(f"Steps Taken      : {result.steps_taken} (est. speed {ROVER_SPEED_MPS:.2f} m/s)")
-        print(f"Alerts Raised    : {len(result.alerts)}")
-        print(f"Final Battery    : {result.final_battery_pct:.1f}%")
+        print(f"Alerts Raised    : {len(result.alerts)} (live Cyberwave alerts sent: {result.alerts_sent_live})")
+        print(
+            f"Motion Sync      : strategy={result.sync_strategy} | "
+            f"{result.positions_synced} positions, "
+            f"{result.rotations_synced} yaw rotations, "
+            f"{result.locomotion_commands_sent} MQTT loco cmds "
+            f"({'LIVE' if result.cyberwave_connected else 'OFFLINE'})"
+        )
+        print(f"Final Battery    : {result.final_battery_pct:.1f}% (simulated)")
         if output_dir is not None:
             print(f"Reports Saved    : {output_dir}")
         print("=" * 78)
@@ -255,7 +302,9 @@ def write_reports(result: MissionResult, output_dir: Path) -> tuple[Path, Path, 
 - **Scenario:** `{result.scenario}`
 - **Status:** `{result.overall_status}`
 - **Data Source:** `{result.data_source}` (local geometry-based simulation)
-- **Cyberwave Connection:** `{'LIVE' if result.cyberwave_connected else 'OFFLINE / DRY-RUN'}` — {result.cyberwave_status}
+- **Cyberwave Connection:** `{'LIVE 3D POSE SYNC' if result.cyberwave_connected else 'OFFLINE / DRY-RUN'}` — {result.cyberwave_status}
+- **3D Pose Updates Sent:** {result.positions_synced} positions, {result.rotations_synced} rotations
+- **Live Alerts Sent (`source_type=simulation`):** {result.alerts_sent_live}
 - **Started:** {result.started_at}
 - **Finished:** {result.finished_at}
 - **Zones Inspected:** {len(result.zones_reached)} / {result.zones_total} ({', '.join(result.zones_reached) or 'none'})

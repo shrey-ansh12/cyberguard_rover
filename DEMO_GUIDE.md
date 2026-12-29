@@ -1,54 +1,108 @@
-# CyberGuard Rover — Final Demo Recording Guide (2:45 Total)
+# CyberGuard Rover — 3D Cyberwave Demo & Recording Guide
 
-A crisp, beginner-friendly recording checklist for the **Cyberwave Builders Program** submission.
+A beginner-friendly guide for configuring your local `.env`, testing your existing **Robotnik RB-Watcher** twin, and recording a clear, honest demonstration.
 
-> **Honesty Rule for Voiceover & Captions:** Always describe the Python patrol, obstacle ray-casts, thermal hazard, and E-Stop as **local companion simulation (`source="simulated"`)** designed to pair with your existing Cyberwave workspace. Do **not** claim simulated sensors are live Cyberwave sensor streams or that live SDK control has been executed unless you personally configure your API key and verify it live.
+> **Honesty Rule:**
+> - **LIVE (when connected with your `.env`):** MQTT locomotion commands (`twin.locomotion.move_forward`, `turn_left`, `turn_right`, `stop` with `source_type="sim_tele"`), optional REST scene-editor pose sync (`--sync-strategy rest_edit`), optional workflow triggering (`cw.workflows.trigger`), and Cyberwave twin alerts explicitly tagged **`source_type="simulation"`**.
+> - **SIMULATED:** Distance ray-casts, dropped pallets, thermal hazard temperatures, battery drain, and E-Stop decisions (`source="simulated"`). This project does **not** claim live physical LiDAR/thermal streams or physical hardware autonomy.
 
 ---
 
-## Pre-Recording Setup (Do This Before Hitting Record)
+## 1. One-Time Local Setup (Windows)
 
-1. Open **Cyberwave** in your browser with two tabs ready:
-   - **Tab 1:** Your 3D industrial warehouse showing the **Safety Inspection Rover**.
-   - **Tab 2:** Your **Warehouse Rover Safety Inspection** workflow (`Manual Trigger` → `Twin Control`).
-2. Open **Windows PowerShell** with large readable text (font size 16–18) and run:
+1. Install the official Cyberwave Python SDK (already installed if you followed along):
    ```powershell
-   cd c:\Users\shrey\Downloads\yt\cyberguard_rover
-   python -m unittest discover -s tests -v
-   cls
+   pip install cyberwave
    ```
-3. Close unrelated desktop notifications and keep your browser window + PowerShell window side-by-side (or ready for quick `Alt+Tab`).
-4. Make sure you are **not** showing any API tokens or secrets on screen.
+2. Copy `.env.example` to `.env` inside `cyberguard_rover/`:
+   ```powershell
+   cd C:\Users\shrey\OneDrive\Desktop\cyberguard_rover
+   Copy-Item .env.example .env
+   ```
+3. Open `.env` in Notepad or VS Code and fill in **only locally** (`.env` is git-ignored — never commit or share your API key):
+   ```env
+   CYBERWAVE_API_KEY=your_api_token_here
+   CYBERWAVE_ENVIRONMENT_ID=your_warehouse_environment_id
+   CYBERWAVE_TWIN_ID=your_rb_watcher_twin_id
+   CYBERWAVE_WORKFLOW_ID=your_workflow_id_optional
+   CYBERWAVE_MODE=simulation
+   ```
+4. Run the **read-only preflight check** (never moves your rover and never starts a billable cloud MuJoCo simulation):
+   ```powershell
+   python main.py --check-connection
+   ```
+   Confirm it prints:
+   - `SDK Installed : YES (0.7.8)`
+   - `Live Connection : CONNECTED`
+   - Your existing RB-Watcher twin name, UUID, initial position, attached controller policy, running simulation status, and discovered workflow `Warehouse Rover Safety Inspection` (`4aac90d9-f0ee-4a9c-9e90-bea2f09ac91f`).
+
+5. Before running live locomotion, **open your warehouse environment in Cyberwave Playground** in your browser (or start a simulation manually). Then run the short bounded movement verification test:
+   ```powershell
+   python main.py --verify-movement
+   ```
+   This check honestly separates:
+   - `1. API Command Sent`
+   - `2. Stored Pose Changed`
+   - `3. Live Telemetry Seen` & `VISIBLE MOVEMENT` (`VERIFIED` only when live telemetry shows >= 0.02m displacement).
 
 ---
 
-## Recording Timeline & Checklist (Under 3 Minutes)
+## 2. Calibrating the 3D Warehouse Path (Optional, 2 Minutes)
 
-| Timestamp | Segment | What to Show on Screen | Exact Command / Action | Key Point to Say |
-| :--- | :--- | :--- | :--- | :--- |
-| **0:00 – 0:25** | **1. Warehouse & Rover** | Cyberwave **Tab 1**: 3D industrial warehouse + virtual Safety Inspection Rover (slowly orbit once). | *(Mouse only — orbit camera)* | "This is CyberGuard Rover in Cyberwave: a virtual industrial warehouse with our Safety Inspection Rover." |
-| **0:25 – 0:50** | **2. Existing Workflow** | Cyberwave **Tab 2**: *Warehouse Rover Safety Inspection* workflow graph (`Manual Trigger` → `Twin Control`). | Click **Run** and show execution status succeed. | "Our existing workflow connects a Manual Trigger to Twin Control, giving us an operator-initiated baseline inside Cyberwave." |
-| **0:50 – 1:25** | **3. Normal Patrol (4/4 Zones)** | Switch to **PowerShell**, then open the generated green route map in browser. | `python main.py --scenario normal --step-delay 0.04` then `start reports\inspection_normal_map.html` | "Our Python companion runs a local simulation across all four zones—Dock A, Rack Aisle B, Hazmat Bay C, and Charging Bay D—completing with zero alerts and a full SVG route map." |
-| **1:25 – 2:00** | **4. Obstacle Detection & Latched E-Stop** | **PowerShell** showing `OBSTACLE_CAUTION` then `OBSTACLE_ESTOP`, then browser showing the red E-Stop map. | `python main.py --scenario obstacle_estop --step-delay 0.12` then `start reports\inspection_obstacle_estop_map.html` | "When a dropped pallet blocks the path, simulated distance sensing slows the rover at caution range and latches an emergency stop at 0.71 meters—requiring manual reset before resuming." |
-| **2:00 – 2:28** | **5. Thermal Hazard Alert** | **PowerShell** showing `THERMAL_HAZARD` in `ZONE-C`, then browser showing the hazard map. | `python main.py --scenario hazard_alert --step-delay 0.03` then `start reports\inspection_hazard_alert_map.html` | "In the thermal hazard scenario, the rover flags a single deduplicated 44.5°C overheat alert in Cold & Hazmat Bay C and finishes the patrol marked `COMPLETED_WITH_ALERTS`." |
-| **2:28 – 2:45** | **6. Reports & Architecture Wrap-Up** | Show `reports\inspection_obstacle_estop.md` (or VS Code file list) alongside Cyberwave **Tab 1**. | `Get-Content reports\inspection_obstacle_estop.md` | "Every run exports JSON, Markdown, and HTML maps—clearly labeled as simulated telemetry. When connected via the official Cyberwave Python SDK and API token, the same bridge can trigger workflows, sync twin positions, and raise alerts." |
+By default, leaving `CW_ORIGIN_X`, `CW_ORIGIN_Y`, `CW_ORIGIN_Z` blank **auto-anchors** the patrol directly to wherever your RB-Watcher already sits in your 3D warehouse.
+
+If the rover drives into a rack or faces the wrong direction:
+- Adjust `CW_SCALE` (e.g., `0.5` for a smaller loop inside an aisle, or `1.0` for full size).
+- Adjust `CW_YAW_OFFSET_DEG` (e.g., `90`, `-90`, or `180`) if the 3D model's front faces a different axis.
+- Or explicitly set `CW_ORIGIN_X`, `CW_ORIGIN_Y`, `CW_ORIGIN_Z` to your chosen starting spot.
 
 ---
 
-## Pacing Notes (Why These Delays Work)
+## 3. Running the Demo (Easy Way)
 
-- `normal` is **59 steps** → `--step-delay 0.04` runs in ~2.4 seconds.
-- `obstacle_estop` is **13 steps** → `--step-delay 0.12` runs in ~1.6 seconds (easy to read the E-Stop halt live).
-- `hazard_alert` is **67 steps** → `--step-delay 0.03` runs in ~2.0 seconds.
+Double-click **`run_demo.bat`** inside `C:\Users\shrey\OneDrive\Desktop\cyberguard_rover`, or run these commands in PowerShell:
 
-Total target runtime: **~2 minutes 45 seconds** (15-second safety buffer under 3:00).
+### Offline Simulation (No Cyberwave Credentials Needed)
+```powershell
+python main.py --mode sim --scenario normal --step-delay 0.04
+python main.py --mode sim --scenario obstacle_estop --step-delay 0.12
+python main.py --mode sim --scenario hazard_alert --step-delay 0.04
+```
+
+### Live 3D Cyberwave Locomotion (Moves Your Existing RB-Watcher in Playground / Active Sim)
+Open your **Cyberwave 3D Warehouse (Playground active)** in one half of your screen and **PowerShell** in the other half, then run:
+```powershell
+python main.py --verify-movement
+python main.py --mode cyberwave --sync-strategy locomotion --scenario normal --step-delay 0.1
+python main.py --mode cyberwave --sync-strategy locomotion --scenario obstacle_estop --step-delay 0.1
+python main.py --mode cyberwave --sync-strategy locomotion --scenario hazard_alert --step-delay 0.1
+```
+*Safety note: By default, CyberGuard uses free non-billable `playground` mode and **never** auto-starts a billable cloud MuJoCo simulation. Only pass `--allow-cloud-sim` if you explicitly want to start one.*
+*Legacy editor-only pose sync (`edit_position` / `edit_rotation`) is still available via `--sync-strategy rest_edit --return-to-start`, but only updates stored scene-editor coordinates.*
 
 ---
 
-## Quick Post-Recording Check
+## 4. Recommended Recording Flow (< 3 Minutes)
 
-- [ ] Video length is under **3:00**.
-- [ ] All 6 required elements appear clearly (warehouse + rover, existing workflow, normal 4/4 patrol, caution + latched E-Stop, thermal hazard alert, HTML maps + Markdown/JSON reports).
-- [ ] Terminal text and HTML maps are readable at 1080p.
-- [ ] No API keys or unrelated folders are visible.
-- [ ] Voiceover honestly labels Python sensor readings as local simulation.
+| Time | What to Show | Key Talking Point |
+| :--- | :--- | :--- |
+| **0:00 – 0:20** | Cyberwave 3D warehouse + existing RB-Watcher twin | "This is CyberGuard Rover running inside our existing Cyberwave warehouse and RB-Watcher twin." |
+| **0:20 – 0:45** | PowerShell `--check-connection` output | "Our Python controller attaches safely to the existing twin without creating or replacing it, using verified SDK pose APIs." |
+| **0:45 – 1:25** | Side-by-side **normal** patrol (`--mode cyberwave`) | "The rover visibly patrols all 4 zones with synchronized 3D position and yaw rotation. Sensor readings are explicitly simulated." |
+| **1:25 – 2:05** | Side-by-side **obstacle_estop** scenario | "When a simulated pallet enters caution range, the rover slows down and latches an Emergency Stop at <= 0.85m, raising a Cyberwave alert tagged `source_type=simulation`." |
+| **2:05 – 2:35** | **hazard_alert** scenario + HTML map | "In Zone C, a simulated 44.5°C overheat triggers a deduplicated `THERMAL_HAZARD` alert and exports JSON, Markdown, and HTML map reports." |
+| **2:35 – 2:50** | Wrap-up + restore to start | "Everything runs safely offline too, with full automated tests." |
+
+---
+
+## 5. What Is Live vs. Simulated
+
+| Feature | Status |
+| :--- | :--- |
+| Existing 3D warehouse, RB-Watcher twin & workflow | Preserved & reused (never deleted/recreated) |
+| Rover MQTT locomotion (`twin.locomotion.*`, `sim_tele`) | **Implemented & tested**; requires active Playground / running simulator for visible movement |
+| REST pose edits (`edit_position`, `edit_rotation`) | Scene-editor DB coordinates only (`--sync-strategy rest_edit`) |
+| Cyberwave twin alerts (`source_type="simulation"`) | **Live** when `.env` is configured |
+| Workflow trigger (`cw.workflows.trigger`) | **Optional** (`CYBERWAVE_WORKFLOW_ID=4aac90d9-f0ee-4a9c-9e90-bea2f09ac91f`) |
+| Obstacle ray-cast distances, pallet, temperature, battery | **Simulated** (`source="simulated"`) |
+| Offline mode (`--mode sim`) | **Always works** without credentials |

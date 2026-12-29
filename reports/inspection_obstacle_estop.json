@@ -1,7 +1,7 @@
 {
   "scenario": "obstacle_estop",
-  "started_at": "2026-12-28T22:28:26+00:00",
-  "finished_at": "2026-12-28T22:28:26+00:00",
+  "started_at": "2026-12-29T18:12:56+00:00",
+  "finished_at": "2026-12-29T18:12:56+00:00",
   "data_source": "simulated",
   "cyberwave_mode": "sim",
   "cyberwave_connected": false,
@@ -21,7 +21,7 @@
       "message": "Slowing down: Dropped Pallet detected ahead at 1.16m.",
       "x": 5.85,
       "y": 2.1,
-      "timestamp": "2026-12-28T22:28:26+00:00"
+      "timestamp": "2026-12-29T18:12:56+00:00"
     },
     {
       "severity": "critical",
@@ -29,7 +29,7 @@
       "message": "Emergency stop triggered: Dropped Pallet at 0.71m (limit 0.85m).",
       "x": 6.29,
       "y": 2.14,
-      "timestamp": "2026-12-28T22:28:26+00:00"
+      "timestamp": "2026-12-29T18:12:56+00:00"
     }
   ],
   "path": [
@@ -175,5 +175,12 @@
     }
   ],
   "final_battery_pct": 91.5,
-  "bridge_events_count": 3
+  "bridge_events_count": 3,
+  "positions_synced": 0,
+  "rotations_synced": 0,
+  "locomotion_commands_sent": 0,
+  "sync_strategy": "locomotion",
+  "alerts_sent_live": 0,
+  "workflow_triggered_live": false,
+  "returned_to_start": false
 }

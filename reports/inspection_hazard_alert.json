@@ -1,7 +1,7 @@
 {
   "scenario": "hazard_alert",
-  "started_at": "2026-12-28T22:28:26+00:00",
-  "finished_at": "2026-12-28T22:28:26+00:00",
+  "started_at": "2026-12-29T18:12:56+00:00",
+  "finished_at": "2026-12-29T18:12:56+00:00",
   "data_source": "simulated",
   "cyberwave_mode": "sim",
   "cyberwave_connected": false,
@@ -24,7 +24,7 @@
       "message": "High temperature hazard: 44.5C (limit 38.0C) (Overheated Battery Rack: Exceeds safe warehouse threshold).",
       "x": 12.09,
       "y": 6.87,
-      "timestamp": "2026-12-28T22:28:26+00:00"
+      "timestamp": "2026-12-29T18:12:56+00:00"
     }
   ],
   "path": [
@@ -487,5 +487,12 @@
     }
   ],
   "final_battery_pct": 72.6,
-  "bridge_events_count": 2
+  "bridge_events_count": 2,
+  "positions_synced": 0,
+  "rotations_synced": 0,
+  "locomotion_commands_sent": 0,
+  "sync_strategy": "locomotion",
+  "alerts_sent_live": 0,
+  "workflow_triggered_live": false,
+  "returned_to_start": false
 }
