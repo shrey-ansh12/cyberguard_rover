@@ -121,7 +121,7 @@ start reports\inspection_hazard_alert_map.html
 
 ## Demo Video
 
-- **Demo Video (< 3 minutes):** `[ADD YOUR DEMO VIDEO LINK HERE]`
+- **Demo Video (< 3 minutes):** https://youtu.be/G1OiXNl8jWg
 - Full timestamped recording guide: [DEMO_GUIDE.md](DEMO_GUIDE.md)
 
 ## Repository Files
